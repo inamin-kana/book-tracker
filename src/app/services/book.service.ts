@@ -28,4 +28,7 @@ export class BookService {
       )
     )
   }
+
+  // Clear for test code 
+  clear(): void { this.books_signal.set([]); }
 } 

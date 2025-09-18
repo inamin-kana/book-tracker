@@ -12,9 +12,14 @@ module.exports = {
   coverageDirectory: 'coverage',
   coverageReporters: ['html', 'text-summary', 'lcov'],
   moduleFileExtensions: ['ts', 'html', 'js', 'json'],
-  testMatch: [
-    '<rootDir>/src/**/__tests__/**/*.(ts|js)',
-    '<rootDir>/src/**/?(*.)(spec|test).(ts|js)'
-  ],
-  transformIgnorePatterns: ['node_modules/(?!.*\\.mjs$)']
+  // testMatch: [
+  //   '<rootDir>/src/**/__tests__/**/*.(ts|js)',
+  //   '<rootDir>/src/**/?(*.)(spec|test).(ts|js)'
+  // ],
+  testMatch: ['<rootDir>/src/**/*.spec.ts'],
+  transformIgnorePatterns: ['node_modules/(?!.*\\.mjs$)'],
+  // ADD
+  moduleNameMapper: {
+    '^src/(.*)$': '<rootDir>/src/$1',
+  },
 }; 
