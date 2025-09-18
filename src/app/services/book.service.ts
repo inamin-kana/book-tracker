@@ -19,4 +19,13 @@ export class BookService {
     );
     return id;
   }
+
+  // TOGGLE STATUS: update the book status
+  toggleStatus(id: string): void {
+    this.books_signal.update(bookList =>
+      bookList.map(item =>
+        item.id === id ? {...item, status: item.status === 'read' ? 'unread' : 'read'} : item
+      )
+    )
+  }
 } 

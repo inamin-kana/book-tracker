@@ -1,4 +1,42 @@
 <div class="card">
   <h2>Book List</h2>
-  <p>Book List Component - Ready for implementation</p>
+
+    <ul class="cardList">
+      <li *ngFor="let b of books_service.books()" class="cardList__item" >
+        <h3 class="cardList__title">{{ b.title }}</h3>
+        <span class="cardList__author">{{ b.author }}</span>
+
+        <label class="toggle-button-4">
+          <input type="checkbox"
+          [checked]="b.status === 'read'"
+          (change)="onToggle(b.id)"
+          />
+        </label>
+      </li>
+
+    <!-- <li class="cardList__item" >
+      <h3 class="cardList__title">title</h3>
+      <span class="cardList__author">author</span>
+      
+      <label class="toggle-button-4">
+        <input type="checkbox"/>
+      </label>
+    </li>
+    <li class="cardList__item" >
+      <h3 class="cardList__title">title</h3>
+      <span class="cardList__author">author</span>
+      
+      <label class="toggle-button-4">
+        <input type="checkbox"/>
+      </label>
+    </li>
+    <li class="cardList__item" >
+      <h3 class="cardList__title">title</h3>
+      <span class="cardList__author">author</span>
+      
+      <label class="toggle-button-4">
+        <input type="checkbox"/>
+      </label>
+    </li> -->
+  </ul>
 </div> 
