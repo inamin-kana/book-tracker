@@ -9,7 +9,8 @@ import { BookStatus } from 'src/app/shared/models/book.model';
   selector: 'app-add-book',
   standalone: true,
   imports: [ReactiveFormsModule, NgIf],
-  templateUrl: './add-book.component.html'
+  templateUrl: './add-book.component.html',
+  styleUrls: ['./add-book.component.css']
 })
 
 export class AddBookComponent {

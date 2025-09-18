@@ -1,10 +1,10 @@
 <div class="card">
-  <h2>Book List</h2>
+  <h2 class="titleA">Book List</h2>
 
     <ul class="cardList">
       <li *ngFor="let b of books_service.books()" class="cardList__item" >
-        <h3 class="cardList__title">{{ b.title }}</h3>
-        <span class="cardList__author">{{ b.author }}</span>
+        <h3 class="cardList__title"><span class="-bold">Title:</span>{{ b.title }}</h3>
+        <span class="cardList__author"><span class="-bold">Author:</span>{{ b.author }}</span>
 
         <label class="toggle-button-4">
           <input type="checkbox"
@@ -15,24 +15,48 @@
       </li>
 
     <!-- <li class="cardList__item" >
-      <h3 class="cardList__title">title</h3>
-      <span class="cardList__author">author</span>
+      <h3 class="cardList__title"><span class="-bold">title:</span>Book title</h3>
+      <span class="cardList__author"><span class="-bold">author:</span>Kanako Inamine</span>
       
       <label class="toggle-button-4">
         <input type="checkbox"/>
       </label>
     </li>
     <li class="cardList__item" >
-      <h3 class="cardList__title">title</h3>
-      <span class="cardList__author">author</span>
+      <h3 class="cardList__title"><span class="-bold">title:</span>Book title Book title</h3>
+      <span class="cardList__author"><span class="-bold">author:</span>Kanako Inamine</span>
       
       <label class="toggle-button-4">
         <input type="checkbox"/>
       </label>
     </li>
     <li class="cardList__item" >
-      <h3 class="cardList__title">title</h3>
-      <span class="cardList__author">author</span>
+      <h3 class="cardList__title"><span class="-bold">title:</span></h3>
+      <span class="cardList__author"><span class="-bold">author:</span></span>
+      
+      <label class="toggle-button-4">
+        <input type="checkbox"/>
+      </label>
+    </li>
+    <li class="cardList__item" >
+      <h3 class="cardList__title"><span class="-bold">title:</span></h3>
+      <span class="cardList__author"><span class="-bold">author:</span></span>
+      
+      <label class="toggle-button-4">
+        <input type="checkbox"/>
+      </label>
+    </li>
+    <li class="cardList__item" >
+      <h3 class="cardList__title"><span class="-bold">title:</span></h3>
+      <span class="cardList__author"><span class="-bold">author:</span></span>
+      
+      <label class="toggle-button-4">
+        <input type="checkbox"/>
+      </label>
+    </li>
+    <li class="cardList__item" >
+      <h3 class="cardList__title"><span class="-bold">title:</span></h3>
+      <span class="cardList__author"><span class="-bold">author:</span></span>
       
       <label class="toggle-button-4">
         <input type="checkbox"/>
