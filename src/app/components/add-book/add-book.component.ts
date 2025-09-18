@@ -2,6 +2,7 @@ import { NgIf } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { BookService } from 'src/app/services/book.service';
 import { BookStatus } from 'src/app/shared/models/book.model';
 
 @Component({
@@ -14,10 +15,11 @@ import { BookStatus } from 'src/app/shared/models/book.model';
 export class AddBookComponent {
   private formBuilder = inject(FormBuilder);
   private router = inject(Router);
+  private books = inject(BookService);
 
   submitted = false;
 
-  addBookForm = this.formBuilder.group({
+  addBookForm = this.formBuilder.nonNullable.group({
     title:  ['', [Validators.required]],
     author:  ['', [Validators.required]],
     status: ['unread' as BookStatus, [Validators.required]],
@@ -28,7 +30,12 @@ export class AddBookComponent {
     if (this.addBookForm.invalid) return;
 
     // !_check in console
-    console.log('SAVED BOOK:', this.addBookForm.getRawValue());
+    // console.log('SAVED BOOK:', this.addBookForm.getRawValue());
+
+    this.books.addBook(this.addBookForm.getRawValue()); 
+
+    // !_check in console
+    // console.log('CHECK BOOK LIST:', this.books);
 
     this.addBookForm.reset({ title: '', author: '', status: 'unread' });
     this.submitted = false;
