@@ -1,4 +1,40 @@
 <div class="card">
   <h2>Add New Book</h2>
-  <p>Add Book Component - Ready for implementation</p>
+
+  <form [formGroup]="addBookForm" (ngSubmit)="onSubmit()" class="addForm" novalidate>
+
+    <div class="addForm__itemWrap">
+      <div class="addForm__item">
+        <label for="title">Title</label>
+        <input id="title" formControlName="title" type="text" placeholder="">
+      </div>
+      <p *ngIf="submitted && addBookForm.controls.title.invalid" class="error">
+        {{ addBookForm.controls.title.errors?.['required'] ? 'Enter the book title*' : '' }}
+      </p>
+    </div>
+
+    <div class="addForm__itemWrap">
+      <div class="addForm__item">
+        <label for="author">Author</label>
+        <input id="author" formControlName="author" type="text" placeholder="">
+      </div>
+      <p *ngIf="submitted && addBookForm.controls.author.invalid" class="error">
+        {{ addBookForm.controls.author.errors?.['required'] ? 'Enter the book author*' : '' }}
+      </p>
+    </div>
+
+    <dl class="addForm__status">
+      <dt>Status</dt>
+      <dd>
+        <input id="status-read" formControlName="status" name="status" type="radio" value="read">
+        <label for="status-read">Read</label>
+      </dd>
+      <dd>
+        <input id="status-unread"formControlName="status" name="status" type="radio" value="unread">
+        <label for="status-unread">Unread</label>
+      </dd>
+    </dl>
+
+    <button type="submit" class="buttonSubmit">Add Book</button>
+  </form>
 </div> 
